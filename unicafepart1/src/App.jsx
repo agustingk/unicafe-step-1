@@ -30,22 +30,28 @@ const App = () => {
   const average =  ((good - bad) / all)
 
   return (
-    <div>
-      <Header name='give feedback'/>
+    <>
+      <div>
+        <Header name='give feedback'/>
 
-      <Button onclick={handleGoodClick} name='good'/>
-      <Button onclick={handleNeutralClick} name='neutral'/>
-      <Button onclick={handleBadClick} name='bad'/>
+        <Button onclick={handleGoodClick} name='good'/>
+        <Button onclick={handleNeutralClick} name='neutral'/>
+        <Button onclick={handleBadClick} name='bad'/>
+        
+        <Header name='statistics'/>
+
+      </div>
+
+      <Statistics 
+            all={all} 
+            average={average}
+            positive={positive}
+            good={good}
+            bad={bad}
+            neutral={neutral}
+      />
       
-      <Header name='statistics'/>
-
-      <div>good {good}</div>
-      <div>neutral {neutral}</div>
-      <div>bad {bad}</div>
-      <div>all {all} </div>
-      <Statistics all={all} positive={positive || 0} average={average || 0}/>
-
-    </div>
+    </>
   )
 }
 
