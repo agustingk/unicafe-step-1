@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Button from './Button'
 import Header from './Header'
+import Statistics from './Statistics'
 
 const App = () => {
   // save clicks of each button to its own state
@@ -42,8 +43,7 @@ const App = () => {
       <div>neutral {neutral}</div>
       <div>bad {bad}</div>
       <div>all {all} </div>
-      <div>average {average || 0}</div>
-      <div>positive {positive || 0}%</div>
+      <Statistics positive={positive || 0} average={average || 0}/>
 
     </div>
   )
