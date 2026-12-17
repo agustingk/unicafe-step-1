@@ -43,7 +43,7 @@ const App = () => {
       <div>neutral {neutral}</div>
       <div>bad {bad}</div>
       <div>all {all} </div>
-      <Statistics positive={positive || 0} average={average || 0}/>
+      <Statistics all={all} positive={positive || 0} average={average || 0}/>
 
     </div>
   )
