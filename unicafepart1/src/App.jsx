@@ -8,17 +8,25 @@ const App = () => {
   const [neutral, setNeutral] = useState(0)
   const [bad, setBad] = useState(0)
 
+
   const handleGoodClick = () => {
-    setGood(good+1)
+    const updatedGood = good+1
+    setGood(updatedGood)
   }
 
   const handleNeutralClick = () =>{
-    setNeutral(neutral+1)
+    const updatedNeutral = neutral + 1
+    setNeutral(updatedNeutral)
   }
 
   const handleBadClick = () =>{
-    setBad(bad+1)
+    const updatedBad = bad + 1
+    setBad(updatedBad)
   }
+
+  const all = good + neutral + bad
+  const positive = (good / all) * 100 
+  const average =  ((good - bad) / all)
 
   return (
     <div>
@@ -31,8 +39,11 @@ const App = () => {
       <Header name='statistics'/>
 
       <div>good {good}</div>
-      <div> neutral {neutral}</div>
+      <div>neutral {neutral}</div>
       <div>bad {bad}</div>
+      <div>all {all} </div>
+      <div>average {average || 0}</div>
+      <div>positive {positive || 0}%</div>
 
     </div>
   )
